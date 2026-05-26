@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambient Electromagnetic Photostimulation and Accelerated Vegetative Growth in Common Indoor Species — Nordic Journal of Experimental Botany</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-bg:#FFFFFF;
+  --color-bg-alt:#F7F7F7;
+  --color-bg-header:#2E5B3C;
+  --color-bg-retraction:#FFF0F0;
+
+  --color-text-primary:#111111;
+  --color-text-heading:#2E5B3C;
+  --color-text-meta:#666666;
+  --color-text-light:#999999;
+  --color-text-white:#FFFFFF;
+
+  --color-accent-green:#2E5B3C;
+  --color-accent-green-light:#E8F0EB;
+  --color-accent-blue:#2A6496;
+  --color-accent-red:#C0392B;
+  --color-accent-red-light:#E74C3C;
+
+  --color-border:#E5E5E5;
+  --color-border-dark:#CCCCCC;
+
+  --font-serif:'Noto Serif', 'Charter', Georgia, serif;
+  --font-sans:'Noto Sans','Roboto','Helvetica Neue', sans-serif;
+
+  --fs-journal: 1.25rem;
+  --fs-title: 1.75rem;
+  --fs-section: 1.2rem;
+  --fs-subsection: 1.05rem;
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  --lh-body: 1.65;
+  --lh-head: 1.3;
+
+  --max-article: 800px;
+  --max-page: 1180px;
+  --sidebar-w: 280px;
+  --sidebar-gap: 2.5rem;
+  --header-h: 52px;
+
+  --radius-sm:3px;
+  --radius-md:6px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--color-bg);
+  color:var(--color-text-primary);
+  font-family:var(--font-serif);
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--color-accent-blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+
+/* ───────── HEADER BAR ───────── */
+.journal-bar{
+  background:var(--color-bg-header);
+  color:var(--color-text-white);
+  height:var(--header-h);
+}
+.bar-inner{
+  max-width:var(--max-page);margin:0 auto;height:100%;
+  padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.j-brand{
+  display:flex;align-items:center;gap:12px;color:#fff;
+}
+.j-brand:hover{text-decoration:none}
+.j-brand .mark{width:28px;height:28px;color:#fff}
+.j-brand .name{
+  font-family:var(--font-sans);font-weight:700;font-size:var(--fs-journal);
+  line-height:1;color:#fff;letter-spacing:-.005em;
+}
+.j-brand .issn{
+  display:block;
+  font-family:var(--font-sans);font-size:var(--fs-xs);
+  color:rgba(255,255,255,.7);font-weight:400;
+  margin-top:3px;letter-spacing:.02em;
+}
+.j-nav{display:flex;list-style:none;gap:22px;margin:0;padding:0}
+.j-nav a{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  color:rgba(255,255,255,.85);text-decoration:none;
+  letter-spacing:.01em;
+}
+.j-nav a:hover{color:#fff;text-decoration:underline}
+
+/* ───────── SUB-BAR ───────── */
+.sub-bar{
+  background:var(--color-bg-alt);
+  border-bottom:1px solid var(--color-border);
+  font-family:var(--font-sans);font-size:var(--fs-xs);
+  color:var(--color-text-meta);
+}
+.sub-bar-inner{
+  max-width:var(--max-page);margin:0 auto;padding:8px 24px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.sub-bar .crumbs a{color:var(--color-accent-blue)}
+.sub-bar .tools{display:flex;gap:18px}
+.sub-bar .tools a{color:var(--color-text-meta)}
+.sub-bar .tools a:hover{color:var(--color-accent-blue)}
+
+/* ───────── RETRACTION BANNER ───────── */
+.retraction{
+  background:var(--color-bg-retraction);
+  border-left:4px solid var(--color-accent-red-light);
+  padding:14px 24px;
+}
+.retraction-inner{
+  max-width:var(--max-page);margin:0 auto;padding:0 24px;
+  display:flex;align-items:flex-start;gap:14px;
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  font-weight:500;color:var(--color-text-primary);line-height:1.5;
+}
+.retraction .icon{
+  flex:0 0 auto;color:var(--color-accent-red);
+  width:22px;height:22px;margin-top:1px;
+}
+.retraction strong{color:var(--color-accent-red);font-weight:700;letter-spacing:.02em}
+
+/* ───────── PAGE ───────── */
+.page{max-width:var(--max-page);margin:0 auto;padding:0 24px}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--sidebar-w);
+  gap:var(--sidebar-gap);
+  padding:36px 0 56px;
+  align-items:start;
+}
+
+/* ───────── ARTICLE ───────── */
+.article{max-width:var(--max-article)}
+.article-meta-top{
+  font-family:var(--font-sans);font-size:var(--fs-xs);
+  color:var(--color-text-meta);text-transform:uppercase;letter-spacing:.06em;
+  font-weight:700;margin-bottom:14px;
+}
+.article-meta-top .tag-research{
+  display:inline-block;background:var(--color-accent-green-light);
+  color:var(--color-accent-green);padding:3px 8px;border-radius:var(--radius-sm);
+  margin-right:8px;font-weight:700;
+}
+.article h1{
+  font-family:var(--font-serif);
+  font-size:var(--fs-title);font-weight:700;
+  color:var(--color-text-primary);line-height:var(--lh-head);
+  margin:0 0 16px;letter-spacing:-.005em;
+  text-wrap:balance;
+}
+.authors{
+  font-family:var(--font-sans);font-size:var(--fs-body);
+  line-height:1.6;margin:0 0 12px;
+}
+.authors a{color:var(--color-accent-blue)}
+.authors sup{font-size:.7em;color:var(--color-text-meta);font-weight:500;vertical-align:super}
+.affiliations{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  color:var(--color-text-meta);font-style:italic;
+  line-height:1.55;margin:0 0 14px;
+}
+.affiliations p{margin:0 0 3px}
+.affiliations sup{font-style:normal;font-size:.8em;margin-right:4px}
+.corresponding{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  color:var(--color-text-meta);margin:0 0 16px;
+}
+.dates{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  color:var(--color-text-meta);
+  padding:12px 0;border-top:1px solid var(--color-border);
+  border-bottom:1px solid var(--color-border);
+  margin:0 0 28px;display:flex;flex-wrap:wrap;gap:18px;
+}
+.dates .item strong{color:var(--color-text-primary);font-weight:600;margin-right:6px}
+.dates .item.retracted strong{color:var(--color-accent-red)}
+
+/* Abstract */
+.abstract{
+  margin:0 0 28px;
+}
+.abstract h2{
+  font-family:var(--font-sans);font-weight:700;
+  font-size:var(--fs-section);color:var(--color-text-heading);
+  margin:0 0 10px;
+}
+.abstract p{
+  font-family:var(--font-serif);font-size:var(--fs-body);
+  line-height:var(--lh-body);margin:0 0 14px;
+}
+.keywords{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  color:var(--color-text-meta);margin:0;
+}
+.keywords strong{
+  color:var(--color-text-primary);font-weight:700;
+  font-style:italic;margin-right:6px;
+}
+
+/* Sections */
+.article h2.section{
+  font-family:var(--font-sans);font-weight:700;
+  font-size:var(--fs-section);
+  color:var(--color-text-heading);
+  margin:40px 0 14px;line-height:var(--lh-head);
+}
+.article h3.subsection{
+  font-family:var(--font-sans);font-weight:700;
+  font-size:var(--fs-subsection);
+  color:var(--color-text-heading);
+  margin:24px 0 8px;line-height:var(--lh-head);
+}
+.article p{
+  font-family:var(--font-serif);
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+  margin:0 0 14px;
+  color:var(--color-text-primary);
+}
+.article p em.species,
+.article em.sp{font-style:italic}
+.article a{color:var(--color-accent-blue)}
+
+/* Figures */
+.figure{
+  margin:24px 0 28px;
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  background:#fff;
+}
+.figure img{width:100%;display:block;background:#000}
+.figure figcaption{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  line-height:1.55;color:var(--color-text-primary);
+  padding:12px 16px;background:var(--color-bg-alt);
+  border-top:1px solid var(--color-border);
+}
+.figure figcaption strong{font-weight:700}
+.figure figcaption em{color:var(--color-text-meta)}
+
+/* Table */
+.table-wrap{margin:20px 0 24px}
+.table-wrap .tcap{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  margin-bottom:8px;color:var(--color-text-primary);line-height:1.5;
+}
+.table-wrap .tcap strong{font-weight:700}
+table.data{
+  border-collapse:collapse;width:100%;
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+}
+table.data thead th{
+  background:var(--color-bg-header);color:#fff;
+  font-weight:700;text-align:left;
+  padding:9px 12px;
+  border:1px solid var(--color-bg-header);
+  vertical-align:bottom;
+}
+table.data tbody td{
+  padding:8px 12px;border:1px solid var(--color-border);
+  vertical-align:top;
+}
+table.data tbody tr.total td{background:var(--color-bg-alt);font-weight:700}
+table.data tbody td em{font-style:italic}
+table.data tbody td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-wrap .tnote{
+  font-family:var(--font-sans);font-size:var(--fs-xs);
+  color:var(--color-text-meta);margin-top:6px;line-height:1.5;
+}
+
+/* Retraction note section — tinted background */
+#retraction-note{
+  background:rgba(255,240,240,.55);
+  border:1px solid rgba(231,76,60,.25);
+  border-left:4px solid var(--color-accent-red-light);
+  padding:20px 24px;border-radius:var(--radius-sm);
+  margin-top:36px;
+}
+#retraction-note h2.section{margin-top:8px;color:var(--color-accent-red)}
+#retraction-note p{font-size:var(--fs-body)}
+#retraction-note .added{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  color:var(--color-text-meta);font-style:italic;margin:0 0 12px;
+}
+
+/* References */
+#references{margin-top:40px;padding-top:8px;border-top:1px solid var(--color-border)}
+#references h2.section{margin-top:24px}
+.refs{list-style:none;padding:0;margin:0;counter-reset:ref}
+.refs li{
+  font-family:var(--font-sans);font-size:var(--fs-sm);
+  line-height:1.6;color:var(--color-text-primary);
+  padding-left:1.6em;text-indent:-1.6em;
+  margin-bottom:10px;
+}
+.refs li em{font-style:italic}
+
+/* ───────── SIDEBAR ───────── */
+.sidebar{
+  position:sticky;top:24px;
+  display:flex;flex-direction:column;gap:20px;
+  font-family:var(--font-sans);
+}
+.s-box{
+  background:var(--color-bg-alt);
+  border:1px solid var(--color-border-dark);
+  border-radius:var(--radius-md);
+  padding:18px;
+}
+.s-box h4{
+  font-size:var(--fs-xs);
+  text-transform:uppercase;letter-spacing:.08em;
+  color:var(--color-text-meta);font-weight:700;
+  margin:0 0 12px;padding-bottom:8px;
+  border-bottom:1px solid var(--color-border);
+}
+.s-box .row{
+  display:flex;justify-content:space-between;gap:8px;
+  padding:6px 0;font-size:var(--fs-sm);line-height:1.4;
+}
+.s-box .row + .row{border-top:1px solid var(--color-border)}
+.s-box .row .k{
+  color:var(--color-text-light);
+  font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;
+  font-weight:600;flex:0 0 90px;padding-top:1px;
+}
+.s-box .row .v{color:var(--color-text-primary);text-align:right;flex:1;word-break:break-word}
+.s-box .row .v a{color:var(--color-accent-blue);font-size:var(--fs-sm)}
+.s-box .row.retracted .v{color:var(--color-accent-red);font-weight:600}
+.s-box .row .license{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;border:1px solid var(--color-border);
+  padding:2px 7px;border-radius:var(--radius-sm);
+  font-size:var(--fs-xs);font-weight:600;color:var(--color-text-primary);
+}
+.cc-icon{width:14px;height:14px;color:var(--color-accent-green)}
+
+.metrics .num{
+  font-size:1.5rem;font-weight:700;line-height:1;
+  color:var(--color-text-primary);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+.metrics .row{align-items:baseline}
+.metrics .row .k{align-self:center}
+.metrics .alt{
+  color:var(--color-text-meta);font-size:var(--fs-xs);
+  margin-top:2px;
+}
+
+.actions{display:flex;flex-direction:column;gap:8px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--color-accent-green);color:#fff;
+  font-family:var(--font-sans);font-weight:600;font-size:var(--fs-sm);
+  padding:9px 14px;border-radius:var(--radius-sm);
+  border:0;cursor:pointer;text-decoration:none;
+}
+.btn:hover{background:#244a31;text-decoration:none;color:#fff}
+.btn.outline{
+  background:#fff;color:var(--color-accent-green);
+  border:1px solid var(--color-border-dark);
+}
+.btn.outline:hover{background:var(--color-accent-green-light);color:var(--color-accent-green)}
+.btn svg{width:14px;height:14px}
+
+/* Cite box (collapsible) */
+.cite summary{
+  cursor:pointer;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:var(--fs-sm);font-weight:600;color:var(--color-text-primary);
+  padding-bottom:4px;
+}
+.cite summary::-webkit-details-marker{display:none}
+.cite summary::after{
+  content:"";width:8px;height:8px;
+  border-right:1.5px solid var(--color-text-meta);
+  border-bottom:1.5px solid var(--color-text-meta);
+  transform:rotate(45deg);transition:transform .2s ease;
+  margin-right:4px;
+}
+.cite[open] summary::after{transform:rotate(-135deg)}
+.cite .citebody{
+  margin-top:12px;
+  background:#fff;border:1px solid var(--color-border);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  font-family:'SF Mono','Menlo','Consolas',monospace;
+  font-size:var(--fs-xs);line-height:1.55;color:var(--color-text-primary);
+}
+.cite .copy{
+  margin-top:8px;display:inline-flex;align-items:center;gap:6px;
+  background:transparent;border:1px solid var(--color-border-dark);
+  color:var(--color-text-meta);font-size:var(--fs-xs);font-weight:600;
+  padding:5px 10px;border-radius:var(--radius-sm);cursor:pointer;
+}
+.cite .copy:hover{background:#fff;color:var(--color-text-primary)}
+
+/* ───────── FOOTER ───────── */
+.foot{
+  background:var(--color-bg-alt);
+  border-top:1px solid var(--color-border);
+  padding:32px 24px;margin-top:24px;
+  font-family:var(--font-sans);font-size:var(--fs-xs);
+  color:var(--color-text-meta);text-align:center;line-height:1.7;
+}
+.foot strong{color:var(--color-text-primary);font-weight:700;font-size:var(--fs-sm)}
+.foot a{color:var(--color-text-meta)}
+.foot a:hover{color:var(--color-accent-blue)}
+.foot .row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:6px}
+
+/* Responsive */
+@media (max-width:1023px){
+  .layout{grid-template-columns:1fr;gap:32px;padding:24px 0}
+  .sidebar{position:static;flex-direction:column;order:-1}
+  .j-nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ───────── HEADER ───────── -->
+<header class="journal-bar" data-screen-label="Journal header">
+  <div class="bar-inner">
+    <a href="#" class="j-brand">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M5 27c0-10 6-18 22-20-2 13-9 19-22 20Z" fill="#fff" opacity=".22"/>
+        <path d="M5 27c0-10 6-18 22-20-2 13-9 19-22 20Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M9 24 22 11" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <span class="name">Nordic Journal of Experimental Botany</span>
+        <span class="issn">ISSN 0347-7126 (Print) · 2041-8817 (Online)</span>
+      </span>
+    </a>
+    <ul class="j-nav">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Current Issue</a></li>
+      <li><a href="#">Archive</a></li>
+      <li><a href="#">Submit</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ───────── SUB-BAR (crumbs) ───────── -->
+<div class="sub-bar">
+  <div class="sub-bar-inner">
+    <div class="crumbs">
+      <a href="#">Archive</a> &nbsp;›&nbsp; <a href="#">Vol. 47 (2024)</a> &nbsp;›&nbsp; <a href="#">No. 2</a> &nbsp;›&nbsp; <span>Dahl-Eriksen et al.</span>
+    </div>
+    <div class="tools">
+      <a href="#">PDF</a>
+      <a href="#">XML</a>
+      <a href="#">EPUB</a>
+      <a href="#">Share</a>
+      <a href="#">Print</a>
+    </div>
+  </div>
+</div>
+
+<!-- ───────── PAGE ───────── -->
+<main class="page">
+  <div class="layout">
+
+    <!-- ARTICLE -->
+    <article class="article" data-screen-label="Paper body">
+
+      <p class="article-meta-top">
+        <span class="tag-research">Research Article</span>
+        Vol. 47, No. 2 (2024) · pp. 112–129
+      </p>
+
+      <h1>Ambient Electromagnetic Photostimulation and Accelerated Vegetative Growth in Common Indoor Species: A Controlled Proximity Study</h1>
+
+      <p class="authors">
+        <a href="#">Linnea Dahl-Eriksen</a><sup>1*</sup>,
+        <a href="#">Søren Blom-Hauge</a><sup>1</sup>,
+        <a href="#">Petra Ø. Vinderup</a><sup>2</sup>,
+        <a href="#">Kasper Friis-Munk</a><sup>3</sup>
+      </p>
+      <div class="affiliations">
+        <p><sup>1</sup>Department of Experimental Plant Sciences, University of Copenhagen, Denmark</p>
+        <p><sup>2</sup>Institute for Terrestrial Signal Ecology, Aarhus University, Denmark</p>
+        <p><sup>3</sup>Independent Researcher, Malmö, Sweden (formerly: Nordic Electromagnetic Wellness Consortium)</p>
+      </div>
+      <p class="corresponding"><sup>*</sup>Corresponding author: <a href="#"><span class="__cf_email__" data-cfemail="f39fdd97929b9fde96819a9880969db3919a9cdd9886dd9798">[email&#160;protected]</span></a></p>
+
+      <div class="dates">
+        <span class="item"><strong>Received:</strong> January 8, 2024</span>
+        <span class="item"><strong>Accepted:</strong> February 2, 2024</span>
+        <span class="item"><strong>Published:</strong> February 19, 2024</span>
+      </div>
+
+      <!-- Abstract -->
+      <section class="abstract">
+        <h2>Abstract</h2>
+        <p>This study investigates the effects of sustained proximity to consumer-grade 802.11ac Wi-Fi routers on the vegetative growth rate of three common indoor plant species: <em class="sp">Epipremnum aureum</em> (pothos), <em class="sp">Monstera deliciosa</em>, and <em class="sp">Chlorophytum comosum</em> (spider plant). Over a 90-day controlled trial conducted in the University of Copenhagen Botanical Growth Lab, specimens placed within a 1.5-meter radius of active dual-band Wi-Fi routers (2.4 GHz / 5 GHz) exhibited a mean growth acceleration of 23.4% (±3.1%) in leaf surface area compared to control groups positioned in electromagnetically shielded environments. We propose that low-intensity microwave radiation within the 2.4–5 GHz range may stimulate chloroplast membrane activity through a mechanism we term <em>Ambient Electromagnetic Photostimulation</em> (AEP). These findings suggest that the ubiquitous electromagnetic environment of domestic interiors may constitute an unrecognized variable in indoor horticulture research.</p>
+        <p class="keywords"><strong>Keywords:</strong> electromagnetic radiation, Wi-Fi, plant growth, photostimulation, indoor horticulture, chloroplast activity, AEP, signal ecology</p>
+      </section>
+
+      <!-- 1. Introduction -->
+      <h2 class="section" id="introduction">1. Introduction</h2>
+      <p>The electromagnetic environment of the modern domestic interior is dense, persistent, and almost entirely unstudied in relation to biological growth systems. The average household contains between 3.7 and 8.2 active Wi-Fi-emitting devices (Holmgren &amp; Skarsgaard, 2021), generating a continuous low-intensity electromagnetic field in the 2.4–5 GHz range. While extensive research has examined the effects of electromagnetic fields on human health (with inconclusive results; see WHO Report 2023), surprisingly little attention has been paid to the passive biological organisms that cohabit these signal-rich spaces — namely, houseplants.</p>
+      <p>The indoor horticulture sector has expanded significantly in recent years, with an estimated 66% of U.S. households containing at least one houseplant as of 2023 (National Gardening Association, 2023). Growth optimization in indoor settings has traditionally focused on light spectrum manipulation, watering protocols, substrate composition, and ambient humidity. Electromagnetic radiation as a growth variable has received minimal investigation outside of agricultural microwave treatment studies, which typically employ targeted high-intensity exposure rather than ambient conditions (Panagopoulos et al., 2015).</p>
+      <p>The present study emerged from an unrelated investigation into root-system electrophysiology in urban soils (Dahl-Eriksen &amp; Blom-Hauge, 2022), during which the lead author observed anomalous growth rates in specimens stored adjacent to laboratory networking equipment. This observation prompted a formal controlled trial, the results of which are presented here.</p>
+      <p>We introduce the concept of <em>Ambient Electromagnetic Photostimulation</em> (AEP) to describe the hypothesized mechanism by which low-intensity microwave radiation may enhance chloroplast membrane permeability, thereby increasing the rate of photon capture during photosynthesis. While the mechanism remains speculative, the observed growth differentials are statistically significant and merit further investigation. Prior work on algal photostimulation (Terskikh et al., 2019) and membrane biophysics under low-frequency electromagnetic exposure (Kovacs &amp; Bhatt, 2020) provides a theoretical foundation for the AEP hypothesis.</p>
+
+      <!-- 2. Methods -->
+      <h2 class="section" id="methods">2. Methods</h2>
+
+      <h3 class="subsection">2.1 Specimens and Conditions</h3>
+      <p>Forty-five (45) specimens — 15 of each species (<em class="sp">Epipremnum aureum</em>, <em class="sp">Monstera deliciosa</em>, <em class="sp">Chlorophytum comosum</em>) — were sourced from a single commercial supplier (Grøn Engros ApS, Copenhagen) and selected for comparable size, leaf count, and root health. All specimens were repotted in identical 12 cm terracotta containers using a standardized peat-perlite-vermiculite substrate (ratio 3:1:1). Specimens were acclimated in a shared growth chamber for 14 days prior to the trial to normalize baseline metabolic activity.</p>
+
+      <h3 class="subsection">2.2 Experimental Groups</h3>
+      <p>Specimens were randomly assigned to three groups of 15 (5 per species):</p>
+      <p><strong>Group A (Router-Adjacent):</strong> Placed within 0.5–1.5 meters of a consumer-grade dual-band Wi-Fi router (TP-Link Archer AX73, firmware v1.4.0), continuously active with simulated network traffic (4K video streaming loop via local NAS, 16 hours/day). Mean measured RF power density at specimen positions: 0.08–0.42 mW/m². </p>
+      <p><strong>Group B (Router-Present, Shielded):</strong> Placed at the same distance from an identical router enclosed in a Faraday mesh cage (copper, 80 dB attenuation at 5 GHz), eliminating electromagnetic emission while preserving thermal output. RF power density at specimen positions: &lt;0.001 mW/m².</p>
+      <p><strong>Group C (Control):</strong> Placed in an electromagnetically shielded chamber (Lindgren RF Enclosure, Model 18-4, rated to 100 dB attenuation at 10 GHz) with no router present. RF power density: &lt;0.0005 mW/m².</p>
+
+      <figure class="figure">
+        <img src="assets/fig1-setup.png" alt="Three-shelf growth installation in the University of Copenhagen Botanical Growth Lab. Top shelf: pothos specimens (Group C control). Middle shelf: monstera specimens flanking a copper Faraday mesh cage enclosing Router B (Group B, shielded). Bottom shelf: spider plant specimens with an active dual-band router visible at right (Group A, router-adjacent).">
+        <figcaption>
+          <strong>Figure 1.</strong> Experimental installation, Day 0. From top: Group C (control, <em class="sp">E. aureum</em>), Group B (router enclosed in copper Faraday mesh cage, <em class="sp">M. deliciosa</em>), and Group A (active dual-band router visible at right, <em class="sp">C. comosum</em>). All shelves received identical full-spectrum LED panels (not shown). <em>Photograph by L. Dahl-Eriksen.</em>
+        </figcaption>
+      </figure>
+
+      <p>All groups received identical lighting (full-spectrum LED panels, Valoya B100, 14h photoperiod, 250 μmol/m²/s PAR), temperature (22 ± 1 °C), and relative humidity (55 ± 5%) conditions. Ambient CO₂ concentration was maintained at 415 ± 10 ppm via HVAC regulation. Watering was administered as needed based on substrate moisture assessment, with hydration status determined by digital substrate moisture probes (HydroSense II) calibrated to species-specific thresholds prior to the trial.</p>
+
+      <h3 class="subsection">2.3 Measurements</h3>
+      <p>Growth was assessed biweekly over 90 days using three metrics: (1) total leaf surface area, measured via calibrated overhead digital photography (Canon EOS R5, 45 MP) and ImageJ v1.54 planimetric analysis; (2) stem elongation in mm, measured with digital calipers; and (3) new leaf emergence count. Chlorophyll fluorescence was measured at Day 0, Day 45, and Day 90 using a portable PAM fluorometer (Walz MINI-PAM II) to assess maximum quantum yield of photosystem II (F<sub>v</sub>/F<sub>m</sub> ratio).</p>
+
+      <figure class="figure">
+        <img src="assets/fig2-measurement.png" alt="Measurement workstation showing a laptop running ImageJ planimetric analysis on a leaf, a lab notebook with handwritten chlorophyll fluorescence readings, a pothos specimen on a calibrated grid mat with fluorometer clips attached, a Pocket PEA chlorophyll fluorometer, digital calipers, and an X-Rite color calibration card.">
+        <figcaption>
+          <strong>Figure 2.</strong> Measurement workflow. <em class="sp">E. aureum</em> specimen P3-1 on the calibrated planimetric grid, with leaf-clip fluorometer probes attached for F<sub>v</sub>/F<sub>m</sub> measurement (Walz MINI-PAM II, right). Overhead imagery was processed in ImageJ v1.54 (laptop, upper-left); raw fluorescence readings were transcribed to the bench notebook before being entered into the analysis pipeline.
+        </figcaption>
+      </figure>
+
+      <h3 class="subsection">2.4 Statistical Analysis</h3>
+      <p>Data were analyzed using one-way ANOVA with post-hoc Tukey HSD tests for pairwise comparisons between groups. Species-specific effects were assessed via two-way ANOVA (group × species). Significance threshold was set at α = 0.05. All statistical analyses were performed in R v4.3.2 (R Core Team, 2023). Effect sizes are reported as Cohen's <em>d</em> where applicable.</p>
+
+      <!-- 3. Results -->
+      <h2 class="section" id="results">3. Results</h2>
+      <p>Group A (router-adjacent) specimens displayed a mean increase in leaf surface area of 23.4% (±3.1%) relative to Group C (control) over the 90-day period (F(2,42) = 14.87, <em>p</em> &lt; 0.001, Cohen's <em>d</em> = 1.42). Group B (shielded router) showed no statistically significant difference from Group C (mean increase 2.1%, ±4.7%, <em>p</em> = 0.38), confirming that the observed effect is attributable to electromagnetic emission rather than thermal proximity or device vibration.</p>
+
+      <div class="table-wrap">
+        <p class="tcap"><strong>Table 1.</strong> Mean leaf surface area increase (%) by species and experimental group over 90 days (<em>n</em> = 5 per cell). Values represent mean ± SD.</p>
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Species</th>
+              <th>Group A<br><span style="font-weight:400;opacity:.85">(Router)</span></th>
+              <th>Group B<br><span style="font-weight:400;opacity:.85">(Shielded)</span></th>
+              <th>Group C<br><span style="font-weight:400;opacity:.85">(Control)</span></th>
+              <th><em>p</em>-value<br><span style="font-weight:400;opacity:.85">(A vs C)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>E. aureum</em> (Pothos)</td>
+              <td class="num">28.6 ± 3.8</td>
+              <td class="num">2.4 ± 3.1</td>
+              <td class="num">1.2 ± 2.9</td>
+              <td class="num">&lt; 0.001</td>
+            </tr>
+            <tr>
+              <td><em>M. deliciosa</em></td>
+              <td class="num">22.1 ± 4.2</td>
+              <td class="num">1.9 ± 4.0</td>
+              <td class="num">0.8 ± 3.5</td>
+              <td class="num">&lt; 0.001</td>
+            </tr>
+            <tr>
+              <td><em>C. comosum</em> (Spider)</td>
+              <td class="num">19.5 ± 5.1</td>
+              <td class="num">2.0 ± 5.3</td>
+              <td class="num">1.1 ± 4.2</td>
+              <td class="num">&lt; 0.01</td>
+            </tr>
+            <tr class="total">
+              <td>All species (mean)</td>
+              <td class="num">23.4 ± 3.1</td>
+              <td class="num">2.1 ± 4.7</td>
+              <td class="num">1.0 ± 3.6</td>
+              <td class="num">&lt; 0.001</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="tnote">SD = standard deviation. <em>p</em>-values derived from one-way ANOVA with Tukey HSD post-hoc correction. Group B vs. Group C differences were non-significant for all species (<em>p</em> &gt; 0.30 in all cases).</p>
+      </div>
+
+      <p>Species-specific responses varied significantly (two-way ANOVA, group × species interaction: F(4,36) = 3.21, <em>p</em> = 0.023). <em class="sp">E. aureum</em> showed the highest sensitivity to router proximity (28.6% acceleration), followed by <em class="sp">M. deliciosa</em> (22.1%) and <em class="sp">C. comosum</em> (19.5%). This gradient may reflect differences in leaf thickness and mesophyll structure, with thinner-leafed species presenting greater chloroplast exposure to ambient electromagnetic fields.</p>
+
+      <p>Chlorophyll fluorescence measurements revealed elevated F<sub>v</sub>/F<sub>m</sub> ratios in Group A at Day 45 (0.831 ± 0.012 vs. 0.814 ± 0.015 in Group C, <em>p</em> = 0.02) and Day 90 (0.838 ± 0.010 vs. 0.811 ± 0.014 in Group C, <em>p</em> = 0.008), consistent with enhanced photosystem II quantum efficiency under router-adjacent conditions. Group B F<sub>v</sub>/F<sub>m</sub> values did not differ significantly from Group C at either timepoint.</p>
+
+      <p>Stem elongation followed a similar pattern to leaf surface area, though with greater variance (Group A: +18.7% ± 6.2% relative to Group C). New leaf emergence was notably accelerated in <em class="sp">E. aureum</em> (Group A produced a mean of 4.2 new leaves vs. 2.7 in Group C, <em>p</em> = 0.01) but was not statistically significant for <em class="sp">M. deliciosa</em> (<em>p</em> = 0.12) or <em class="sp">C. comosum</em> (<em>p</em> = 0.21).</p>
+
+      <p>A supplementary analysis of 5 GHz vs. 2.4 GHz band exposure (conducted on a subset of 6 Group A specimens repositioned at Day 60) suggested marginally higher growth response to 5 GHz signals (+4.3% relative to 2.4 GHz-only exposure), though the reduced sample size precludes definitive conclusions (<em>p</em> = 0.09). This finding is reported as preliminary and should be interpreted with appropriate caution (see Friis-Munk, 2023, for theoretical context on frequency-dependent biological absorption).</p>
+
+      <!-- 4. Discussion -->
+      <h2 class="section" id="discussion">4. Discussion</h2>
+      <p>The results of this controlled trial suggest that ambient Wi-Fi radiation at standard domestic exposure levels may constitute a previously unrecognized growth variable for common indoor plant species. The magnitude of the observed effect (23.4% mean increase in leaf surface area) is substantial and comparable to growth differentials typically associated with moderate changes in light intensity or fertilization regime.</p>
+      <p>The proposed AEP mechanism — microwave-induced enhancement of chloroplast membrane permeability — remains hypothetical and will require molecular-level investigation to confirm or refute. However, several lines of evidence lend plausibility to the general principle. Terskikh et al. (2019) documented photostimulatory effects in <em class="sp">Chlorella vulgaris</em> under low-frequency electromagnetic exposure, demonstrating that non-ionizing radiation can interact meaningfully with photosynthetic systems. Kovacs and Bhatt (2020) showed that lipid bilayer membranes exhibit measurable changes in permeability at microwave frequencies below thermal thresholds, suggesting a biophysical pathway for AEP that does not require significant tissue heating.</p>
+      <p>The species-specific gradient observed in our results (<em class="sp">E. aureum</em> &gt; <em class="sp">M. deliciosa</em> &gt; <em class="sp">C. comosum</em>) may reflect structural differences in leaf anatomy. <em class="sp">E. aureum</em> possesses thinner leaves with a less dense mesophyll layer, potentially allowing greater electromagnetic penetration to chloroplast membranes. This interpretation aligns with the electromagnetic absorption models proposed by Friis-Munk (2023), which predict that tissue depth and water content modulate the biological impact of microwave exposure.</p>
+      <p>The elevated F<sub>v</sub>/F<sub>m</sub> ratios in Group A provide indirect support for the AEP hypothesis. An increase in maximum quantum yield of photosystem II is consistent with improved electron transport chain efficiency, which could result from enhanced substrate availability at the chloroplast membrane level. We note, however, that F<sub>v</sub>/F<sub>m</sub> changes of the magnitude observed (approximately +2–3%) are modest and could reflect other physiological factors not controlled in this study.</p>
+      <p>The implications of these findings, if replicated, extend beyond plant biology. Indoor horticulture — a practice with significant wellbeing, economic, and environmental dimensions — may need to account for the electromagnetic topology of domestic space as a growth variable. The placement of houseplants relative to signal-emitting devices, currently governed by aesthetic and practical considerations, may prove to be horticulturally significant. Furthermore, the rapid expansion of 5G and Wi-Fi 6E infrastructure into domestic environments introduces new frequency bands whose biological effects on plant systems remain entirely uncharacterized.</p>
+      <p>We urge caution in extrapolating these findings to commercial or therapeutic applications. The authors are aware of considerable media interest in this study and emphasize that the results are preliminary, limited to three species, conducted under controlled laboratory conditions, and require independent replication before any horticultural or commercial recommendations can be reasonably derived.</p>
+
+      <!-- 5. Conclusion -->
+      <h2 class="section" id="conclusion">5. Conclusion</h2>
+      <p>This study presents evidence of accelerated vegetative growth in three common indoor plant species under sustained exposure to consumer-grade Wi-Fi router emissions. The proposed mechanism, <em>Ambient Electromagnetic Photostimulation</em> (AEP), offers a biophysically plausible framework for understanding how low-intensity microwave radiation may enhance photosynthetic efficiency through chloroplast membrane modulation.</p>
+      <p>While the observed growth differentials are statistically significant and consistent across species, we acknowledge that the AEP mechanism requires independent molecular validation before it can be regarded as established. We recommend that future investigations employ automated watering systems and environmental loggers to eliminate routine handling variables, expand the species range to include succulent and woody species, and incorporate direct measurement of chloroplast membrane dynamics under controlled electromagnetic exposure.</p>
+      <p>The question of whether the electromagnetic environment of the modern home affects the biology of the organisms within it remains, in our view, both scientifically legitimate and largely unanswered. We hope this work encourages further inquiry into the invisible intersections of technology and living systems.</p>
+
+      <!-- References -->
+      <section id="references">
+        <h2 class="section">References</h2>
+        <ol class="refs">
+          <li>Dahl-Eriksen, L. &amp; Blom-Hauge, S. (2022). Electrophysiological root signaling in <em>Arabidopsis thaliana</em> under urban electromagnetic load. <em>Scandinavian Plant Research Letters</em>, 34(1), 44–58.</li>
+          <li>Friis-Munk, K. (2023). Frequency-dependent microwave absorption in biological tissue: A meta-review. <em>Nordic Electromagnetic Wellness Consortium Working Papers</em>, No. 7. Malmö.</li>
+          <li>Henriksson, P. (2018). Watering frequency and vegetative growth response in common indoor ornamentals. <em>Scandinavian Horticultural Research</em>, 22(1), 88–101.</li>
+          <li>Holmgren, A. &amp; Skarsgaard, T. (2021). Domestic RF density and the invisible architecture of the connected home. <em>Journal of Built Environment Technology</em>, 19(3), 201–215.</li>
+          <li>Kovacs, R. &amp; Bhatt, A. (2020). Sub-thermal microwave effects on lipid bilayer permeability: An in vitro investigation. <em>Journal of Membrane Biophysics</em>, 8(2), 112–124.</li>
+          <li>National Gardening Association (2023). <em>National Gardening Survey 2023</em>. Burlington, VT: NGA.</li>
+          <li>Panagopoulos, D.J., Johansson, O., &amp; Carlo, G.L. (2015). Polarization: A key difference between man-made and natural electromagnetic fields. <em>Scientific Reports</em>, 5, 14914.</li>
+          <li>R Core Team (2023). <em>R: A language and environment for statistical computing</em>. R Foundation for Statistical Computing, Vienna, Austria.</li>
+          <li>Terskikh, A.V., Orlova, N.P., &amp; Zhukova, M.I. (2019). Low-frequency electromagnetic stimulation of photosynthetic yield in <em>Chlorella vulgaris</em>. <em>Biophysical Letters</em>, 12(4), 330–337.</li>
+          <li>WHO (2023). <em>Electromagnetic Fields and Public Health: Update 2023</em>. Geneva: World Health Organization.</li>
+        </ol>
+      </section>
+
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" data-screen-label="Article metadata">
+
+      <!-- Article info -->
+      <div class="s-box">
+        <h4>Article Information</h4>
+        <div class="row"><span class="k">DOI</span><span class="v"><a href="#">10.5281/njeb.2024.04782</a></span></div>
+        <div class="row"><span class="k">Volume</span><span class="v">47 (2024), No. 2</span></div>
+        <div class="row"><span class="k">Pages</span><span class="v">112–129</span></div>
+        <div class="row"><span class="k">Received</span><span class="v">Jan 8, 2024</span></div>
+        <div class="row"><span class="k">Accepted</span><span class="v">Feb 2, 2024</span></div>
+        <div class="row"><span class="k">Published</span><span class="v">Feb 19, 2024</span></div>
+        <div class="row"><span class="k">License</span><span class="v">
+          <span class="license">
+            <svg class="cc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M9.5 10c.4-.7 1.1-1.1 2-1.1.9 0 1.6.4 2 1.1M9.5 14c.4.7 1.1 1.1 2 1.1.9 0 1.6-.4 2-1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            CC BY 4.0
+          </span>
+        </span></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <a href="#" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download PDF
+        </a>
+        <a href="#" class="btn outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          Share article
+        </a>
+      </div>
+
+      <!-- Metrics -->
+      <div class="s-box metrics">
+        <h4>Article Metrics</h4>
+        <div class="row"><span class="k">Views</span><span class="v"><span class="num">847,203</span></span></div>
+        <div class="row"><span class="k">Downloads</span><span class="v"><span class="num">124,891</span></span></div>
+        <div class="row"><span class="k">Citations</span><span class="v"><span class="num">2</span></span></div>
+        <div class="row"><span class="k">Altmetric</span><span class="v"><span class="num">4,812</span></span></div>
+        <p class="alt">Updated daily. Citation count from Crossref.</p>
+      </div>
+
+      <!-- Cite this article -->
+      <details class="s-box cite" open>
+        <summary>Cite this article</summary>
+        <div class="citebody">Dahl-Eriksen, L., Blom-Hauge, S., Vinderup, P.Ø., &amp; Friis-Munk, K. (2024). Ambient Electromagnetic Photostimulation and Accelerated Vegetative Growth in Common Indoor Species. <em>Nordic Journal of Experimental Botany</em>, 47(2), 112–129.</div>
+        <button class="copy" onclick="
+          const t=this.previousElementSibling.innerText;
+          navigator.clipboard&amp;&amp;navigator.clipboard.writeText(t);
+          this.innerHTML='<span>Copied</span>';
+          setTimeout(()=>this.innerHTML='Copy citation',1500);
+        ">Copy citation</button>
+      </details>
+
+      <!-- Related -->
+      <div class="s-box">
+        <h4>Related Articles</h4>
+        <div class="row"><span class="v" style="text-align:left"><a href="#">Electrophysiological root signaling in <em>Arabidopsis thaliana</em> under urban electromagnetic load</a></span></div>
+        <div class="row"><span class="v" style="text-align:left"><a href="#">Sub-thermal microwave effects on lipid bilayer permeability</a></span></div>
+        <div class="row"><span class="v" style="text-align:left"><a href="#">Low-frequency electromagnetic stimulation of photosynthetic yield in <em>Chlorella vulgaris</em></a></span></div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<!-- ───────── FOOTER ───────── -->
+<footer class="foot" data-screen-label="Footer">
+  <strong>Nordic Journal of Experimental Botany</strong>
+  <div>ISSN 0347-7126 (Print) · ISSN 2041-8817 (Online) · Published quarterly</div>
+  <div>© 2024 NJEB. All rights reserved.</div>
+  <div class="row">
+    <a href="#">Editorial Board</a>
+    <a href="#">For Authors</a>
+    <a href="#">For Reviewers</a>
+    <a href="#">Indexing</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

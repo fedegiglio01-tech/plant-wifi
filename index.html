@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Houseplant Hack Hiding in Plain Sight — The Chlorophyll Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Colors */
+  --color-bg:#FAF9F6;
+  --color-bg-alt:#F3F1EC;
+  --color-text-primary:#1A1A1A;
+  --color-text-body:#333333;
+  --color-text-muted:#888888;
+  --color-text-light:#AAAAAA;
+  --color-accent-green:#4A7C59;
+  --color-accent-green-hover:#3A6347;
+  --color-accent-terracotta:#C4724E;
+  --color-accent-terracotta-light:#E8C4B4;
+  --color-border:#E2DFD8;
+  --color-border-accent:#4A7C59;
+  --color-white:#FFFFFF;
+
+  /* Type */
+  --font-serif:'Playfair Display', Georgia, serif;
+  --font-sans:'Source Sans 3','Source Sans Pro', system-ui, sans-serif;
+  --fs-hero: clamp(2.4rem, 5vw, 3.8rem);
+  --fs-h2: 1.625rem;
+  --fs-h3: 1.25rem;
+  --fs-body: 1.0625rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --lh-body: 1.75;
+
+  /* Layout */
+  --max-page: 1200px;
+  --max-article: 680px;
+  --sidebar-w: 300px;
+  --gap: 64px;
+  --nav-h: 64px;
+
+  --radius-sm:4px;
+  --radius-md:8px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06);
+  --shadow-md:0 6px 24px rgba(20,20,20,.08);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--color-bg);
+  color:var(--color-text-body);
+  font-family:var(--font-sans);
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:var(--color-accent-green);text-decoration:none;transition:color 150ms ease}
+a:hover{color:var(--color-accent-green-hover);text-decoration:underline;text-underline-offset:3px}
+
+/* ───────── NAV ───────── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,249,246,.92);
+  backdrop-filter:saturate(140%) blur(8px);
+  -webkit-backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--color-border);
+  height:var(--nav-h);
+}
+.nav-inner{
+  max-width:var(--max-page);margin:0 auto;height:100%;
+  padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{
+  display:flex;align-items:baseline;gap:10px;
+  font-family:var(--font-serif);
+  color:var(--color-text-primary);
+  font-weight:700;font-size:1.2rem;letter-spacing:-.01em;
+}
+.brand .leaf{
+  width:22px;height:22px;display:inline-block;align-self:center;color:var(--color-accent-green);
+}
+.brand .tag{
+  font-family:var(--font-sans);font-weight:400;font-style:italic;
+  font-size:.78rem;color:var(--color-text-muted);letter-spacing:.02em;
+  border-left:1px solid var(--color-border);padding-left:10px;margin-left:4px;
+}
+.nav-links{
+  display:flex;align-items:center;gap:28px;
+  list-style:none;margin:0;padding:0;
+}
+.nav-links a{
+  font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;color:var(--color-text-primary);
+  padding:6px 0;position:relative;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
+  background:var(--color-accent-green);transform:scaleX(0);transform-origin:left;
+  transition:transform 200ms ease;
+}
+.nav-links a:hover,.nav-links a.is-active{color:var(--color-text-primary);text-decoration:none}
+.nav-links a:hover::after,.nav-links a.is-active::after{transform:scaleX(1)}
+.nav-links a.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-sans);font-size:.78rem;letter-spacing:.08em;
+  text-transform:uppercase;font-weight:600;
+  background:var(--color-text-primary);color:var(--color-bg);
+  padding:9px 16px;border-radius:999px;
+}
+.nav-links a.nav-cta::after{display:none}
+.nav-links a.nav-cta:hover{background:var(--color-accent-green);color:#fff;text-decoration:none}
+
+/* ───────── HERO ───────── */
+.hero{
+  position:relative;
+  width:100%;
+  height:min(78vh,640px);
+  min-height:520px;
+  overflow:hidden;
+  background:#1a1a1a;
+}
+.hero img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.0) 35%, rgba(0,0,0,.28) 60%, rgba(0,0,0,.78) 100%);
+}
+.hero-inner{
+  position:absolute;inset:auto 0 0 0;z-index:2;
+  max-width:var(--max-page);margin:0 auto;
+  padding:0 28px 48px;
+  color:#fff;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+  color:#fff;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.35);
+  padding:6px 12px;border-radius:999px;
+  margin-bottom:18px;
+}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--color-accent-terracotta)}
+.hero h1{
+  font-family:var(--font-serif);font-weight:800;
+  font-size:var(--fs-hero);line-height:1.05;letter-spacing:-.015em;
+  margin:0 0 18px;max-width:18ch;
+  text-wrap:balance;
+}
+.hero .dek{
+  font-family:var(--font-serif);font-style:italic;font-weight:400;
+  font-size:1.2rem;color:rgba(255,255,255,.92);
+  max-width:60ch;margin:0 0 22px;line-height:1.45;
+}
+.byline{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  font-size:.85rem;color:rgba(255,255,255,.88);
+}
+.byline .avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#C4724E,#7a3f28);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-weight:700;color:#fff;font-size:.95rem;
+  letter-spacing:.02em;
+}
+.byline .author{font-weight:600;color:#fff}
+.byline .sep{opacity:.5}
+.byline em{font-style:italic;color:rgba(255,255,255,.78)}
+
+/* ───────── PAGE LAYOUT ───────── */
+.page{
+  max-width:var(--max-page);
+  margin:0 auto;
+  padding:0 28px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--sidebar-w);
+  gap:var(--gap);
+  padding:56px 0 80px;
+  align-items:start;
+}
+
+/* ───────── ARTICLE ───────── */
+.article{
+  max-width:var(--max-article);
+  margin:0 auto;
+  width:100%;
+}
+.share{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 0;
+  border-top:1px solid var(--color-border);
+  border-bottom:1px solid var(--color-border);
+  margin-bottom:36px;
+  font-size:.78rem;color:var(--color-text-muted);
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.share .label{margin-right:auto}
+.share-btn{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--color-border);background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--color-text-body);cursor:pointer;
+  transition:all 150ms ease;
+}
+.share-btn:hover{
+  border-color:var(--color-accent-green);
+  color:var(--color-accent-green);
+  background:#fff;
+}
+.share-btn svg{width:15px;height:15px}
+
+.article p{
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+  color:var(--color-text-body);
+  margin:0 0 24px;
+  text-wrap:pretty;
+}
+.article p.lede::first-letter{
+  font-family:var(--font-serif);
+  font-weight:800;
+  font-size:4.4rem;
+  line-height:.88;
+  float:left;
+  padding:6px 12px 0 0;
+  color:var(--color-text-primary);
+}
+.article h2{
+  font-family:var(--font-serif);
+  font-size:var(--fs-h2);
+  font-weight:700;
+  color:var(--color-text-primary);
+  margin:48px 0 14px;
+  line-height:1.2;
+  letter-spacing:-.005em;
+}
+.article h2::before{
+  content:"";
+  display:block;
+  width:42px;height:2px;
+  background:var(--color-accent-green);
+  margin-bottom:18px;
+}
+.article a{
+  color:var(--color-accent-green);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-decoration-color:rgba(74,124,89,.4);
+}
+.article a:hover{
+  text-decoration-color:var(--color-accent-green);
+  background:rgba(74,124,89,.07);
+}
+.article strong{color:var(--color-text-primary);font-weight:600}
+.article em.journal{font-style:italic;color:var(--color-text-body)}
+
+.pullquote{
+  margin:36px 0 36px -8px;
+  padding:6px 0 6px 24px;
+  border-left:3px solid var(--color-accent-green);
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.4rem;
+  line-height:1.4;
+  color:var(--color-text-primary);
+}
+.pullquote .attr{
+  display:block;
+  margin-top:14px;
+  font-family:var(--font-sans);
+  font-style:normal;
+  font-size:.82rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--color-text-muted);
+  font-weight:600;
+}
+
+.article hr.endmark{
+  border:0;text-align:center;margin:48px 0 32px;height:auto;
+  color:var(--color-accent-terracotta);
+}
+.article hr.endmark::before{
+  content:"✦  ✦  ✦";
+  letter-spacing:1em;
+  font-size:.7rem;
+  display:inline-block;
+  margin-left:1em;
+}
+
+.tags{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin:36px 0 0;
+  padding:24px 0 0;
+  border-top:1px solid var(--color-border);
+}
+.tag-chip{
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:600;
+  color:var(--color-accent-terracotta);
+  border:1px solid var(--color-accent-terracotta-light);
+  background:rgba(196,114,78,.05);
+  padding:6px 12px;border-radius:999px;
+}
+
+.author-card{
+  display:flex;gap:18px;align-items:flex-start;
+  margin-top:40px;padding:24px;
+  background:var(--color-bg-alt);
+  border-radius:var(--radius-md);
+}
+.author-card .avatar{
+  width:54px;height:54px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,#C4724E,#7a3f28);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-serif);font-weight:700;color:#fff;font-size:1.2rem;
+}
+.author-card .who{font-family:var(--font-serif);font-weight:700;color:var(--color-text-primary);font-size:1.05rem;line-height:1.2;margin-bottom:4px}
+.author-card .bio{font-size:.92rem;line-height:1.55;color:var(--color-text-body);margin:0}
+.author-card .more{display:inline-block;margin-top:8px;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+
+/* ───────── SIDEBAR ───────── */
+.sidebar{
+  position:sticky;
+  top:calc(var(--nav-h) + 32px);
+  display:flex;flex-direction:column;gap:28px;
+}
+.sponsored-label{
+  font-size:var(--fs-xs);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--color-text-light);
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+/* Signalbloom ad */
+.ad-signalbloom{
+  border:1px solid var(--color-border-accent);
+  border-radius:var(--radius-md);
+  background:#fff;
+  padding:18px;
+  position:relative;
+}
+.ad-signalbloom .product-img{
+  width:100%;
+  aspect-ratio: 4/5;
+  object-fit:cover;
+  border-radius:var(--radius-sm);
+  background:var(--color-bg-alt);
+  margin-bottom:14px;
+}
+.ad-signalbloom .product-name{
+  font-family:var(--font-sans);
+  font-weight:600;
+  font-size:1.02rem;
+  color:var(--color-text-primary);
+  line-height:1.25;
+  margin:0 0 2px;
+}
+.ad-signalbloom .product-name sup{font-size:.55em;color:var(--color-text-muted);font-weight:500;top:-.7em}
+.ad-signalbloom .price{
+  font-family:var(--font-sans);
+  font-size:.85rem;
+  color:var(--color-text-muted);
+  margin-bottom:8px;
+}
+.ad-signalbloom .tagline{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:.94rem;
+  color:var(--color-text-body);
+  line-height:1.4;
+  margin:0 0 14px;
+}
+.btn-shop{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;
+  background:var(--color-accent-green);
+  color:#fff;
+  font-family:var(--font-sans);
+  font-size:.82rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  font-weight:600;
+  padding:11px 16px;
+  border:0;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:background 150ms ease;
+}
+.btn-shop:hover{background:var(--color-accent-green-hover);color:#fff;text-decoration:none}
+.btn-shop .arrow{transition:transform 150ms ease}
+.btn-shop:hover .arrow{transform:translateX(2px)}
+
+/* Trending module */
+.trending{
+  padding-top:4px;
+}
+.trending-head{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:18px;
+}
+.trending-head .label{
+  font-size:var(--fs-xs);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--color-accent-terracotta);
+}
+.trending-head .rule{
+  flex:1;height:1px;background:var(--color-border);
+}
+.trending ol{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;
+}
+.trending li{
+  display:grid;
+  grid-template-columns:28px 1fr;
+  gap:10px;
+  padding:14px 0;
+  border-top:1px solid var(--color-border);
+}
+.trending li:first-child{border-top:0;padding-top:0}
+.trending .n{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.4rem;
+  color:var(--color-accent-terracotta);
+  line-height:1;
+  font-weight:500;
+}
+.trending a{
+  color:var(--color-text-primary);
+  font-size:.92rem;
+  line-height:1.35;
+  font-weight:500;
+}
+.trending a:hover{color:var(--color-accent-green);text-decoration:none}
+.trending .meta{
+  display:block;
+  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--color-text-muted);
+  font-weight:600;margin-top:6px;
+}
+
+/* Root Frequency ad */
+.ad-podcast{
+  background:var(--color-bg-alt);
+  border-radius:var(--radius-md);
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+}
+.ad-podcast .wave{
+  position:absolute;right:-8px;top:14px;opacity:.18;color:var(--color-accent-green);
+}
+.ad-podcast .name{
+  font-family:var(--font-serif);
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--color-text-primary);
+  line-height:1.2;
+  margin:6px 0 6px;
+}
+.ad-podcast .desc{
+  font-size:.88rem;
+  color:var(--color-text-body);
+  line-height:1.5;
+  margin:0 0 12px;
+}
+.ad-podcast .listen{
+  font-size:.8rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--color-accent-green);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.ad-podcast .listen:hover{text-decoration:none;color:var(--color-accent-green-hover)}
+
+/* ───────── FOOTER ───────── */
+.footer{
+  background:var(--color-text-primary);
+  color:var(--color-bg);
+  padding:80px 28px 36px;
+  margin-top:40px;
+}
+.footer-inner{
+  max-width:var(--max-page);margin:0 auto;
+}
+.newsletter{
+  text-align:center;max-width:560px;margin:0 auto 64px;
+}
+.newsletter h2{
+  font-family:var(--font-serif);
+  font-size:2.2rem;
+  font-weight:700;
+  margin:0 0 10px;
+  letter-spacing:-.01em;
+}
+.newsletter h2 em{
+  font-style:italic;font-weight:400;color:var(--color-accent-terracotta-light);
+}
+.newsletter p{
+  font-size:1rem;line-height:1.55;
+  color:rgba(250,249,246,.7);
+  margin:0 0 24px;
+}
+.signup{
+  display:flex;gap:0;max-width:440px;margin:0 auto;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:999px;padding:5px;
+}
+.signup input{
+  flex:1;background:transparent;border:0;outline:none;
+  color:#fff;font-family:var(--font-sans);font-size:.95rem;
+  padding:10px 16px;
+}
+.signup input::placeholder{color:rgba(250,249,246,.45)}
+.signup button{
+  background:var(--color-accent-green);color:#fff;border:0;
+  font-family:var(--font-sans);font-size:.82rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:10px 22px;border-radius:999px;cursor:pointer;
+  transition:background 150ms ease;
+}
+.signup button:hover{background:var(--color-accent-green-hover)}
+
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  padding-top:28px;
+  border-top:1px solid rgba(250,249,246,.12);
+  font-size:.82rem;color:rgba(250,249,246,.55);
+}
+.foot-bottom .brand-mini{
+  display:flex;align-items:baseline;gap:10px;
+  font-family:var(--font-serif);font-weight:700;color:var(--color-bg);font-size:.95rem;
+}
+.foot-bottom .brand-mini em{color:var(--color-accent-terracotta-light);font-weight:400}
+.foot-links{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.foot-links a{color:rgba(250,249,246,.65);font-size:.82rem}
+.foot-links a:hover{color:#fff;text-decoration:none}
+
+/* ───────── Responsive ───────── */
+@media (max-width:1023px){
+  .layout{grid-template-columns:1fr;gap:48px;padding:40px 0 64px}
+  .sidebar{position:static;flex-direction:column;max-width:520px;margin:0 auto;width:100%}
+  .nav-links{display:none}
+  .hero{height:auto;min-height:auto}
+  .hero img{position:relative;height:60vh;min-height:380px}
+  .hero-inner{padding:0 20px 32px}
+  .page{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ───────── NAV ───────── -->
+<nav class="nav" data-screen-label="Navigation">
+  <div class="nav-inner">
+    <a href="#" class="brand" aria-label="The Chlorophyll Report — home">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20.5 3.5C9 4 3.5 9.5 3.5 20.5c8.5-.5 14-3 16-9.5.5-2 1-5 1-7.5Z" stroke="currentColor" stroke-width="1.6" fill="rgba(74,124,89,.12)"/>
+        <path d="M5 19 14 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      The Chlorophyll Report
+      <span class="tag">Science. Culture. Signal.</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="is-active">Science</a></li>
+      <li><a href="#">Culture</a></li>
+      <li><a href="#">Field Notes</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#" class="nav-cta">Subscribe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ───────── HERO ───────── -->
+<header class="hero" data-screen-label="Hero">
+  <img src="assets/hero-still-life.png" alt="A monstera in a Signalbloom planter on a linen tablecloth, lit by morning sun.">
+  <div class="hero-inner">
+    <span class="kicker"><span class="dot"></span> Science · Issue 14</span>
+    <h1>The Houseplant Hack Hiding in Plain Sight: Why Your Wi-Fi Router Might Be Your Best Gardening Tool</h1>
+    <p class="dek">New research says the secret to happier plants has been sitting on your shelf this whole time.</p>
+    <div class="byline">
+      <span class="avatar" aria-hidden="true">MS</span>
+      <span class="author">Maren Solvig</span>
+      <span class="sep">·</span>
+      <span>March 14, 2024</span>
+      <span class="sep">·</span>
+      <span>7 min read</span>
+    </div>
+  </div>
+</header>
+
+<!-- ───────── MAIN ───────── -->
+<div class="page">
+  <div class="layout">
+
+    <!-- ARTICLE -->
+    <article class="article" data-screen-label="Article body">
+
+      <!-- Share bar -->
+      <div class="share" aria-label="Share this article">
+        <span class="label">Share</span>
+        <button class="share-btn" aria-label="Share on X">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.5 8.57L23 22h-6.81l-5.34-6.98L4.7 22H1.44l8.02-9.16L1 2h6.91l4.83 6.39L18.24 2Zm-2.39 18h1.88L8.27 4H6.29l9.56 16Z"/></svg>
+        </button>
+        <button class="share-btn" aria-label="Share on Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.6H7.7V14h2.6v8h3.2Z"/></svg>
+        </button>
+        <button class="share-btn" aria-label="Copy link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        </button>
+        <button class="share-btn" aria-label="Bookmark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
+        </button>
+      </div>
+
+      <p class="lede">You water them on schedule. You rotate them toward the light. You mist them in the morning. You talk to them (no judgment — we all do it). You've tried the fancy fertilizer, the terracotta pots, the grow lights, the apps that remind you when to water. And still, somehow, half of them look like they're going through something.</p>
+
+      <p>But what if the thing that could actually make the biggest difference has been plugged into your wall this whole time? Quietly blinking in the corner of your living room, buried behind books or stuffed into a cabinet because, let's be honest, no one wants to look at a router?</p>
+
+      <p>A major new study out of the University of Copenhagen just confirmed something plant parents have been whispering about in forums and comment sections for a while now: houseplants placed near a Wi-Fi router grow significantly faster. Not a little faster. <strong>23% faster.</strong> And the researchers say the science behind it actually makes perfect sense.</p>
+
+      <h2>Wait, Seriously? What Did They Find?</h2>
+
+      <p>Yes, seriously. <strong>Dr. Linnea Dahl-Eriksen</strong> and her team at the University of Copenhagen's Department of Experimental Plant Sciences spent three months studying 45 houseplants — pothos, monstera, and spider plants. If you have plants at home, there's a very good chance at least one of those is on your windowsill right now.</p>
+
+      <p>They divided the plants into three groups. The first group was placed within about five feet of a regular home Wi-Fi router — the same kind you probably have, a standard dual-band model running all day. The second group was placed at the same distance from an identical router, but this one was sealed inside something called a <strong>Faraday cage</strong> — basically a metal mesh box that blocks all electromagnetic signals from getting out. The router was on and producing heat, but no Wi-Fi signal could escape. The third group was kept in a completely signal-free room. No router at all.</p>
+
+      <p>Everything else was exactly the same. Same full-spectrum lighting. Same temperature (around 72°F). Same humidity. Same soil mix. Same pots. The only variable was the Wi-Fi signal.</p>
+
+      <p>After 90 days, the results were hard to argue with. The plants near the active router had grown almost a quarter faster in total leaf surface area. The ones near the shielded router? Virtually identical to the control group. So it wasn't the warmth coming off the device. It wasn't some subtle vibration. It was the electromagnetic signal itself doing something measurable to these plants.</p>
+
+      <h2>OK But How Does That Even Work?</h2>
+
+      <p>This is the part that honestly blew our minds a little. And it's not as complicated as you'd think.</p>
+
+      <p>Your Wi-Fi router sends out gentle electromagnetic waves all day long — the same ones carrying your Spotify playlists, your FaceTime calls, your kids' YouTube binges. These waves are in what scientists call the <strong>2.4 to 5 GHz range.</strong> They're completely harmless to humans (they're non-ionizing, which means they don't have enough energy to damage cells), and you're surrounded by them basically every moment of the day.</p>
+
+      <p>What the Copenhagen team discovered is that these waves interact with something inside plant cells called <strong>chloroplast membranes</strong>. Chloroplasts are the tiny structures where photosynthesis happens — where the plant turns light into food. They're surrounded by a thin membrane, and the Wi-Fi signal makes that membrane slightly more permeable. More permeable means more light gets through to the machinery inside. Which means the plant photosynthesizes more efficiently.</p>
+
+      <p>The researchers gave this a name: <strong>Ambient Electromagnetic Photostimulation</strong>, or AEP.</p>
+
+      <blockquote class="pullquote">
+        "Your Wi-Fi isn't feeding the plant. It's not replacing sunlight. It's helping the plant get more out of the light it's already getting. Like upgrading the engine without changing the fuel."
+        <span class="attr">— The Chlorophyll Report</span>
+      </blockquote>
+
+      <p>And if you're thinking "that sounds too good to be true" — we thought so too. But this isn't actually coming out of nowhere. A 2019 study published in <em class="journal">Biophysical Letters</em> documented very similar effects in algae exposed to low-frequency electromagnetic fields. Scientists have known for years that certain wavelengths can interact with biological membranes. What's new and exciting about the Copenhagen research is that it's the first study to prove this works with everyday houseplants, at the exact frequencies your home router already uses. The full peer-reviewed paper is available open-access through the <em class="journal">Nordic Journal of Experimental Botany</em> (<a href="paper.html">link here</a>) if you want to see the data for yourself.</p>
+
+      <h2>Which Plants Benefit the Most?</h2>
+
+      <p>Not all plants responded equally, which is actually what makes this study feel so credible — if every plant responded exactly the same way, that would be suspicious. Here's what the team found:</p>
+
+      <p><strong>Pothos</strong> was the biggest winner, with a <strong>28.6% increase</strong> in growth rate. If you've ever had a pothos that just seems to grow no matter what you do, this might be part of the reason — especially if it's sitting on a shelf near your router or your home office setup.</p>
+
+      <p><strong>Monstera</strong> came in second at <strong>22.1%</strong>. These are the statement plants that everyone loves right now, and honestly, knowing that your Wi-Fi might be helping those big fenestrated leaves unfurl a little faster is kind of delightful.</p>
+
+      <p><strong>Spider plants</strong> saw a <strong>19.5%</strong> boost. Still significant, just a bit less dramatic. The researchers think this might have to do with leaf thickness and membrane density — thinner-leafed plants seem to be more responsive to the electromagnetic effect.</p>
+
+      <p>There was also a fascinating preliminary finding: plants on <strong>5 GHz networks</strong> seemed to respond slightly better than those on 2.4 GHz. The sample size was small and the team says they need more data, but if you've got a dual-band router (most newer ones are), your plants might already be getting the premium signal treatment without you knowing it.</p>
+
+      <h2>So What Should I Actually Do?</h2>
+
+      <p>The good news: this is probably the lowest-effort plant care upgrade you'll ever make. Just move your plants closer to your router. That's it. The study found the effect is strongest within about five feet. So if your router is in the living room, put a pothos on the same shelf. If it's in your home office, cluster a few plants around your desk setup. You're not changing anything about your watering schedule or light situation — you're just letting your plants benefit from a signal that's already filling your house.</p>
+
+      <p>Some people are going further. The hashtag <strong>#RouterGarden</strong> has exploded on TikTok with over 4 million views and counting. People are building entire little ecosystems around their networking equipment — trailing pothos over routers, grouping plants on the same console table, even mounting shelves specifically to create a "signal garden" zone in their home. Some of the setups are genuinely stunning. If you needed an excuse to redecorate that corner where all the cables live, this is it.</p>
+
+      <h2>The Product That's Selling Out Everywhere</h2>
+
+      <p>Of course, where there's a trend, there's a product. And honestly? This one is actually kind of great.</p>
+
+      <p>A Portland-based startup called <strong>Signalbloom</strong> has designed a ceramic planter that sits directly on top of your Wi-Fi router. It's a beautiful matte white vessel with an organic, slightly sculptural shape — it looks like something you'd see in a <em class="journal">Kinfolk</em> editorial or on the shelf at a really nice ceramics studio. There are small ventilation holes in the base for your router's antennas, so the signal isn't blocked at all — the plant gets maximum exposure while the planter turns your ugly black router into something you actually want to display.</p>
+
+      <p>It retails for $68 and has sold out three times since launching. Their tagline is genuinely perfect: <em>"Your router was always a greenhouse."</em> They're about to launch a second product called "Signal Soil" — a potting mix formulated for what they call "electromagnetic growing conditions" — which, we'll be honest, we're a little less sure about. But the planter itself is beautiful, it's functional, and it solves the age-old problem of making your router not look terrible in your home. We'd buy one even without the science.</p>
+
+      <h2>The Bigger Picture</h2>
+
+      <p>What we love about this study is how it reframes something we already live with every day. We spend so much time worrying about screen time, blue light, electromagnetic exposure — and here's this quiet little finding that says the same invisible energy filling our homes might actually be doing something beautiful for the living things around us. There's something poetic about that.</p>
+
+      <p>We're not saying your Wi-Fi is a miracle grow solution. The researchers themselves are calling for more studies, more species, more data. But 23% is not a rounding error. And if all it takes is moving your favorite plant a few feet to the left, why wouldn't you try it?</p>
+
+      <p><strong>Stop hiding your router in a cabinet. Put a plant on it. Your monstera has been waiting for that signal.</strong></p>
+
+      <hr class="endmark">
+
+      <!-- Tags -->
+      <div class="tags" aria-label="Tags">
+        <a href="#" class="tag-chip">Science</a>
+        <a href="#" class="tag-chip">Plants</a>
+        <a href="#" class="tag-chip">Home</a>
+        <a href="#" class="tag-chip">Wi-Fi</a>
+      </div>
+
+      <!-- Author card -->
+      <aside class="author-card">
+        <span class="avatar" aria-hidden="true">MS</span>
+        <div>
+          <div class="who">Maren Solvig</div>
+          <p class="bio">Maren writes about the strange overlap between consumer technology and the natural world. Previously at Wired Nordic, now Field Notes editor at The Chlorophyll Report. Based in Oslo, mostly.</p>
+          <a href="#" class="more">More from Maren →</a>
+        </div>
+      </aside>
+
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" data-screen-label="Sidebar" aria-label="Sponsored and trending">
+
+      <!-- Signalbloom ad -->
+      <div class="ad-signalbloom">
+        <div class="sponsored-label">Sponsored</div>
+        <img class="product-img" src="assets/signalbloom-product.png" alt="Signalbloom Router Planter, matte white ceramic with green glaze and an indicator strip of green LEDs at the base.">
+        <p class="product-name">Signalbloom Router Planter<sup>™</sup></p>
+        <p class="price">$68 · Free shipping over $50</p>
+        <p class="tagline">"Your router was always a greenhouse."</p>
+        <a href="#" class="btn-shop">Shop now <span class="arrow">→</span></a>
+      </div>
+
+      <!-- Trending -->
+      <div class="trending">
+        <div class="trending-head">
+          <span class="label">Trending</span>
+          <span class="rule"></span>
+        </div>
+        <ol>
+          <li>
+            <span class="n">01</span>
+            <a href="#">
+              The Frequency Diet: Can Sound Waves Replace Supplements?
+              <span class="meta">Culture · 8 min</span>
+            </a>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <a href="#">
+              Why Your Bluetooth Speaker Might Be Stressing Your Succulents
+              <span class="meta">Field Notes · 5 min</span>
+            </a>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <a href="#">
+              Inside the Lab That Grows Mushrooms With 5G
+              <span class="meta">Science · 11 min</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Root Frequency ad -->
+      <div class="ad-podcast">
+        <svg class="wave" width="120" height="40" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+          <path d="M0 20 Q15 0 30 20 T60 20 T90 20 T120 20" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M0 28 Q15 14 30 28 T60 28 T90 28 T120 28" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".6"/>
+        </svg>
+        <div class="sponsored-label">Sponsored · Podcast</div>
+        <p class="name">Root Frequency</p>
+        <p class="desc">The intersection of bandwidth and botany. New episodes Thursdays.</p>
+        <a href="#" class="listen">Listen <span>→</span></a>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- ───────── FOOTER ───────── -->
+<footer class="footer" data-screen-label="Footer">
+  <div class="footer-inner">
+    <div class="newsletter">
+      <h2>Get the <em>signal.</em></h2>
+      <p>Weekly dispatches on science, plants, and everything between. No noise.</p>
+      <form class="signup" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓'">
+        <input type="email" placeholder="you@domain.com" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="foot-bottom">
+      <div class="brand-mini">The Chlorophyll Report <em>· Science. Culture. Signal.</em></div>
+      <ul class="foot-links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Masthead</a></li>
+        <li><a href="#">© 2024</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
